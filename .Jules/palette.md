@@ -1,0 +1,3 @@
+## 2024-05-23 - Stateful Icon Buttons Require Dynamic ARIA Labels
+**Learning:** When using icon-only buttons that toggle state (like mute/unmute), a static `aria-label` is insufficient because the action the button performs changes based on the current state. If a button currently shows a muted icon, its action is to "Unmute", which must be reflected dynamically in both `aria-label` (for screen readers) and `title` (for visual mouse tooltips).
+**Action:** Always bind the `aria-label` and `title` attributes of stateful icon buttons to the same state variable that controls the icon display (e.g., `aria-label={isMuted ? 'Unmute' : 'Mute'}`).
