@@ -44,8 +44,10 @@ function App() {
             <div className="join-card">
               <h2>Join Game</h2>
               <input
+                id="playerName"
                 type="text"
                 placeholder="Enter your name"
+                aria-label="Enter your name"
                 value={playerName}
                 onChange={(e) => setPlayerName(e.target.value)}
                 onKeyPress={(e) => e.key === 'Enter' && playerName && setGameStarted(true)}
@@ -54,6 +56,7 @@ function App() {
               <button
                 onClick={() => setGameStarted(true)}
                 disabled={!playerName.trim()}
+                title={!playerName.trim() ? "Please enter your name to start" : "Start Game"}
                 className="play-button"
               >
                 <Play size={20} />
