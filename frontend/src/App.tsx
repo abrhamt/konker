@@ -46,6 +46,7 @@ function App() {
               <input
                 type="text"
                 placeholder="Enter your name"
+                aria-label="Player Name"
                 value={playerName}
                 onChange={(e) => setPlayerName(e.target.value)}
                 onKeyPress={(e) => e.key === 'Enter' && playerName && setGameStarted(true)}
@@ -55,6 +56,7 @@ function App() {
                 onClick={() => setGameStarted(true)}
                 disabled={!playerName.trim()}
                 className="play-button"
+                title={!playerName.trim() ? "Please enter your name to start" : ""}
               >
                 <Play size={20} />
                 Start Game
