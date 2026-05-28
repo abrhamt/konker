@@ -98,6 +98,8 @@ function GameBoard({ playerName, onExit }: GameBoardProps) {
               {hand.map((card, i) => (
                 <button
                   key={i}
+                  aria-label={`Card ${card}`}
+                  aria-pressed={selectedCards.includes(i)}
                   className={`card ${selectedCards.includes(i) ? 'selected' : ''}`}
                   onClick={() => toggleCard(i)}
                 >
@@ -111,6 +113,7 @@ function GameBoard({ playerName, onExit }: GameBoardProps) {
             <button
               onClick={playCards}
               disabled={selectedCards.length === 0}
+              title={selectedCards.length === 0 ? "Select cards to play" : "Play selected cards"}
               className="play-btn"
             >
               Play Selected ({selectedCards.length})
