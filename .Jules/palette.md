@@ -1,0 +1,3 @@
+## 2024-06-05 - Missing Accessible Names on Icon Buttons
+**Learning:** Icon-only buttons (like the emoji picker trigger and mute/unmute toggle) lack implicit accessible names, causing screen readers to just announce "button". Adding `aria-label` is required, and adding `title` helps mouse users understand the function. Also, adding `aria-label` dynamically with the emoji character directly on an emoji button is redundant since the text content itself is the emoji.
+**Action:** Always provide explicit accessible names (`aria-label`) for icon-only buttons, and match them with `title` attributes for parity between visual tooltips and screen reader announcements. Avoid redundant `aria-label`s when the button's text content is already descriptive.
