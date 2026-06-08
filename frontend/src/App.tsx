@@ -44,6 +44,7 @@ function App() {
             <div className="join-card">
               <h2>Join Game</h2>
               <input
+                aria-label="Enter your name"
                 type="text"
                 placeholder="Enter your name"
                 value={playerName}
