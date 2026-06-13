@@ -24,7 +24,7 @@ return (
 
 <PopoverTrigger asChild>
 
-<Button variant="ghost" size="icon"><Smile /></Button>
+<Button variant="ghost" size="icon" aria-label="Choose an emoji" title="Choose an emoji"><Smile /></Button>
 
 </PopoverTrigger>
 
