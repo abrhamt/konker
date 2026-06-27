@@ -24,7 +24,7 @@ return (
 
 <PopoverTrigger asChild>
 
-<Button variant="ghost" size="icon"><Smile /></Button>
+<Button variant="ghost" size="icon" aria-label="Open emoji picker" title="Open emoji picker"><Smile /></Button>
 
 </PopoverTrigger>
 
@@ -40,7 +40,7 @@ className="w-full p-2 mb-2" />
 {filtered.map(e => (
 
 <button key={e} onClick={() => onSelect(e)} className="text-2xl hover:bg-gray-100
-p-1 rounded">
+p-1 rounded" aria-label={`Select ${e} emoji`} title={e}>
 
 {e}
 

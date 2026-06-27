@@ -74,7 +74,7 @@ return (
 <div className="flex items-center gap-2">
 
 
-<Button size="sm" variant={muted? "destructive" : "default"} onClick={toggleMute}>
+<Button size="sm" variant={muted? "destructive" : "default"} onClick={toggleMute} aria-label={muted ? "Unmute microphone" : "Mute microphone"} title={muted ? "Unmute microphone" : "Mute microphone"}>
 
 {muted? <MicOff /> : <Mic />}
 
@@ -83,9 +83,9 @@ return (
 {Array.from(peers.keys()).map(id => (
 
 <div key={id} className="w-6 h-6 bg-green-500 rounded-full flex items-center
-justify-center">
+justify-center" aria-label={`Voice connected with peer ${id}`} title={`Voice connected with peer ${id}`}>
 
-<Volume2 className="w-4 h-4 text-white" />
+<Volume2 className="w-4 h-4 text-white" aria-hidden="true" />
 
 </div>
 
