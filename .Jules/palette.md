@@ -1,0 +1,3 @@
+## 2026-06-27 - PopoverTrigger and lucide-react Icon Accessibility
+**Learning:** When using the `PopoverTrigger` component (e.g. from Radix UI) as a wrapper for generic icon-only buttons (like `lucide-react` icons), the nested buttons frequently lack programmatic context for screen readers if `aria-label` or `title` attributes aren't explicitly provided. This pattern was observed in `EmojiPicker.tsx` and `VoiceChat.tsx`.
+**Action:** Always ensure that icon-only buttons nested within `PopoverTrigger` or used standalone (especially those representing complex actions like muting/unmuting or selecting emojis) have descriptive `aria-label` and optionally `title` attributes. Use `aria-hidden="true"` on purely decorative child elements.
