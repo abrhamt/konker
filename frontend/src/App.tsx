@@ -22,14 +22,14 @@ function App() {
         <div className="content-grid">
           <div className="info-section">
             <div className="info-card">
-              <Info className="icon" size={32} />
+              <Info className="icon" size={32} aria-hidden="true" />
               <h2>About Konker</h2>
               <p>An authentic digital implementation of the traditional Ethiopian card game, Rummy 41 (Konker).</p>
               <p>Play in real-time with friends and experience strategic card gameplay.</p>
             </div>
 
             <div className="info-card">
-              <Users className="icon" size={32} />
+              <Users className="icon" size={32} aria-hidden="true" />
               <h2>How to Play</h2>
               <ul className="rules-list">
                 <li><strong>Goal:</strong> Meld all cards with 41+ points</li>
@@ -44,8 +44,10 @@ function App() {
             <div className="join-card">
               <h2>Join Game</h2>
               <input
+                id="playerName"
                 type="text"
                 placeholder="Enter your name"
+                aria-label="Player name"
                 value={playerName}
                 onChange={(e) => setPlayerName(e.target.value)}
                 onKeyPress={(e) => e.key === 'Enter' && playerName && setGameStarted(true)}
@@ -55,8 +57,9 @@ function App() {
                 onClick={() => setGameStarted(true)}
                 disabled={!playerName.trim()}
                 className="play-button"
+                title={!playerName.trim() ? "Enter your name to start" : undefined}
               >
-                <Play size={20} />
+                <Play size={20} aria-hidden="true" />
                 Start Game
               </button>
               <p className="hint">Coming soon: Real multiplayer with Socket.io</p>
@@ -78,7 +81,7 @@ function App() {
 
         <div className="footer">
           <a href="https://github.com/abrhamt/konker" target="_blank" rel="noopener noreferrer" className="github-link">
-            <Github size={20} />
+            <Github size={20} aria-hidden="true" />
             View Source Code
           </a>
           <p>Built with ❤️ • <a href="https://github.com/abrhamt">@abrhamt</a></p>
