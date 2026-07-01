@@ -100,6 +100,8 @@ function GameBoard({ playerName, onExit }: GameBoardProps) {
                   key={i}
                   className={`card ${selectedCards.includes(i) ? 'selected' : ''}`}
                   onClick={() => toggleCard(i)}
+                  aria-pressed={selectedCards.includes(i)}
+                  aria-label={`Card ${card}`}
                 >
                   {card}
                 </button>
@@ -111,6 +113,7 @@ function GameBoard({ playerName, onExit }: GameBoardProps) {
             <button
               onClick={playCards}
               disabled={selectedCards.length === 0}
+              title={selectedCards.length === 0 ? "Select cards to play" : undefined}
               className="play-btn"
             >
               Play Selected ({selectedCards.length})
