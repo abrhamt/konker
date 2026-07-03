@@ -95,15 +95,20 @@ function GameBoard({ playerName, onExit }: GameBoardProps) {
           <div className="hand-area">
             <h3>Your Hand ({hand.length})</h3>
             <div className="hand">
-              {hand.map((card, i) => (
-                <button
-                  key={i}
-                  className={`card ${selectedCards.includes(i) ? 'selected' : ''}`}
-                  onClick={() => toggleCard(i)}
-                >
-                  {card}
-                </button>
-              ))}
+              {hand.map((card, i) => {
+                const isSelected = selectedCards.includes(i);
+                return (
+                  <button
+                    key={i}
+                    className={`card ${isSelected ? 'selected' : ''}`}
+                    onClick={() => toggleCard(i)}
+                    aria-pressed={isSelected}
+                    aria-label={`${card} card${isSelected ? ' (selected)' : ''}`}
+                  >
+                    {card}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
