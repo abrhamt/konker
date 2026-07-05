@@ -1,0 +1,3 @@
+## 2026-07-05 - Screen Reader Support for Toggle Buttons
+**Learning:** When using custom `<button>` elements to represent selectable states (like choosing cards from a hand), standard click handlers are insufficient for visually impaired users. Without `aria-pressed`, screen readers announce the button without its selection state, causing confusion during interactions.
+**Action:** Always pair custom toggleable UI elements with the `aria-pressed` attribute, dynamically mapped to its selection state (e.g., `aria-pressed={selectedCards.includes(i)}`), alongside a descriptive `aria-label` to ensure parity between visual and programmatic feedback.
