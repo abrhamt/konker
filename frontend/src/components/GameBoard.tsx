@@ -100,6 +100,8 @@ function GameBoard({ playerName, onExit }: GameBoardProps) {
                   key={i}
                   className={`card ${selectedCards.includes(i) ? 'selected' : ''}`}
                   onClick={() => toggleCard(i)}
+                  aria-pressed={selectedCards.includes(i)}
+                  aria-label={`Playing card ${card}`}
                 >
                   {card}
                 </button>
